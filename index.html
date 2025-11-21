@@ -6,88 +6,138 @@
 <title>Murugan Arunachalam K — Portfolio</title>
 
 <style>
+/* --- 1. Base Variables & Reset --- */
 :root{
-  --bg:#ffffff;
-  --fg:#111111;
-  --muted:#222222;
-  --border:rgba(0,0,0,0.08);
-  --radius:12px;
+  --bg: #f8f9fa; /* Light background */
+  --fg: #212529; /* Dark text */
+  --primary: #007bff; /* Primary action color */
+  --muted: #6c757d; /* Muted text */
+  --border: rgba(0,0,0,0.1);
+  --radius: 10px;
 }
 
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--fg);
-  font-family:system-ui,Segoe UI,Roboto,Arial;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* --- 2. Layout & Header --- */
+.container{
+  max-width:960px; /* Slightly wider container */
+  margin:0 auto;
+  padding:20px;
 }
 
 header{
-  border-bottom:1px solid var(--border);
-  position:sticky; top:0;
-  background:#ffffffcc;
-  backdrop-filter:blur(4px);
-  z-index:20;
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0;
+  background:rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+  backdrop-filter:blur(8px);
+  z-index:20;
+  box-shadow:0 2px 4px rgba(0,0,0,0.05);
 }
-.container{
-  max-width:900px;
-  margin:0 auto;
-  padding:20px;
-}
-
 .header-flex{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:14px;
-  align-items:center;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+}
+.header-info h1{
+  margin:0;
+  font-size:1.8rem;
+  color:var(--primary);
+}
+.header-info p{
+  margin:0;
+  color:var(--muted);
+  font-size:0.9rem;
 }
 
+/* --- 3. Navigation --- */
 nav a{
-  margin-right:12px;
-  text-decoration:none;
-  color:var(--fg);
-  padding:6px 10px;
-  border-radius:6px;
-  transition:0.2s ease;
+  margin-left:10px;
+  text-decoration:none;
+  color:var(--fg);
+  padding:8px 14px;
+  border-radius:4px;
+  transition:0.3s ease; /* Smoother transition */
+  font-weight:500;
 }
 nav a:hover{
-  background:rgba(0,0,0,0.05);
+  background:rgba(0, 123, 255, 0.1);
+  color:var(--primary);
 }
 
+/* --- 4. Card Styling & Dynamic Transition --- */
 .card{
-  background:#fff;
-  padding:22px;
-  margin:22px 0;
-  border-radius:var(--radius);
-  border:1px solid var(--border);
-  transition:0.25s ease;
+  background:#ffffff;
+  padding:30px; /* More breathing room */
+  margin:30px 0;
+  border-radius:var(--radius);
+  border:1px solid rgba(0,0,0,0.15); /* Slightly darker border */
+  box-shadow:0 4px 12px rgba(0,0,0,0.08); /* Better initial shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+
+  /* Initial state for fade-in animation */
+  opacity: 0;
+  transform: translateY(20px);
 }
 .card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 6px 16px rgba(0,0,0,0.05);
+  transform:translateY(-6px); /* More pronounced lift on hover */
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+.card.fade-in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-h2{margin-top:0}
-ul{margin:10px 0 0}
+/* --- 5. Content Styling --- */
+h2{
+  margin-top:0;
+  color:var(--primary);
+  border-bottom:2px solid var(--border);
+  padding-bottom:5px;
+  margin-bottom:15px;
+}
+h3{
+  margin-top:10px;
+  color:#343a40;
+}
+ul{padding-left:20px}
+ul li strong{color:var(--primary)}
 
 .chips span{
-  display:inline-block;
-  padding:6px 12px;
-  border:1px solid var(--border);
-  border-radius:20px;
-  margin:4px;
+  display:inline-block;
+  padding:8px 16px;
+  background:#e9ecef; /* Light gray background for chips */
+  border-radius:20px;
+  margin:5px;
+  font-size:0.9rem;
+  color:#495057;
+  transition:background 0.2s ease;
+}
+.chips span:hover{
+  background:var(--primary);
+  color:#ffffff;
 }
 
+/* --- 6. Footer --- */
 footer{
-  text-align:center;
-  padding:20px 0;
-  color:var(--muted);
-  border-top:1px solid var(--border);
+  text-align:center;
+  padding:30px 0;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:30px;
+  font-size:0.9rem;
 }
 
+/* --- 7. Smooth Scroll --- */
 html{scroll-behavior:smooth;}
 </style>
 
@@ -95,115 +145,139 @@ html{scroll-behavior:smooth;}
 <body>
 
 <header>
-  <div class="container header-flex">
-    <div>
-      <h1 style="margin:0;">Murugan Arunachalam K</h1>
-      <p style="margin:0; color:var(--muted);">MBA (Amrita School of Business) • Marketing & Research</p>
-    </div>
+  <div class="container header-flex">
+    <div class="header-info">
+      <h1>Murugan Arunachalam K</h1>
+      <p>MBA (Amrita School of Business)</p>
+    </div>
 
-    <nav>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contrib">Contributions</a>
-      <a href="#values">Values</a>
-    </nav>
-  </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contrib">Contributions</a>
+      <a href="#values">Values</a>
+    </nav>
+  </div>
 </header>
 
 <div class="container">
 
-  <section id="about" class="card">
-    <h2>Objective</h2>
-    <p>
-      To gain real-world marketing experience by applying creativity and analytical skills to practical challenges.
-      Seeking internship opportunities to enhance learning—focused on consumer behaviour, digital marketing,
-      market research, consumer insights, branding, Excel analysis, and data interpretation.
-    </p>
-    <ul>
-      <li>Phone: +91 8838289429</li>
-      <li>Email: muruganarunachalamk@gmail.com</li>
-      <li>LinkedIn: www.linkedin.com/in/murugan2606</li>
-      <li>Location: Coimbatore</li>
-    </ul>
-  </section>
+  <section id="about" class="card">
+    <h2>Objective</h2>
+    <p>
+      To gain real-world marketing experience by applying creativity and analytical skills to practical challenges.
+      Seeking internship opportunities to enhance learning—focused on consumer behaviour, digital marketing,
+      market research, consumer insights, branding, Excel analysis, and data interpretation.
+    </p>
+    <ul>
+      <li>Phone: +91 8838289429</li>
+      <li>Email: muruganarunachalamk@gmail.com</li>
+      <li>LinkedIn: <a href="www.linkedin.com/in/murugan2606" target="_blank" style="color:var(--primary); text-decoration:none;">www.linkedin.com/in/murugan2606</a></li>
+      <li>Location: Coimbatore</li>
+    </ul>
+  </section>
 
-  <section id="education" class="card">
-    <h2>Education</h2>
-    <ul>
-      <li><strong>MBA</strong> — Amrita School of Business, Coimbatore (2025–2027)</li>
-      <li><strong>B.Com (Accounting & Finance)</strong> — SKASC (2023), CGPA: 8.1</li>
-      <li><strong>HSC</strong> — Lisieux School (2020), 84.16%</li>
-      <li><strong>SSLC</strong> — Chinmaya Vidyalaya (2018), 78.6%</li>
-    </ul>
+  <section id="education" class="card">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>MBA</strong> — Amrita School of Business, Coimbatore (2025–2027)</li>
+      <li><strong>B.Com (Accounting & Finance)</strong> — SKASC (2023), CGPA: 8.1</li>
+      <li><strong>HSC</strong> — Lisieux School (2020), 84.16%</li>
+      <li><strong>SSLC</strong> — Chinmaya Vidyalaya (2018), 78.6%</li>
+    </ul>
 
-    <h3>Certifications</h3>
-    <ul>
-      <li>Consumer Psychology — NPTEL (3 months)</li>
-      <li>Management Change in Organizations — NPTEL (3 months)</li>
-    </ul>
-  </section>
+    <h3>Certifications</h3>
+    <ul>
+      <li>Consumer Psychology — NPTEL (3 months)</li>
+      <li>Management Change in Organizations — NPTEL (3 months)</li>
+    </ul>
+  </section>
 
-  <section id="skills" class="card">
-    <h2>Skills</h2>
-    <div class="chips">
-      <span>Observant</span><span>Analytical thinking</span><span>Planning & organization</span>
-      <span>Team coordination</span><span>Tally ERP (Basics)</span>
-      <span>Excel (Basics)</span><span>PPT & Word (Basics)</span>
-    </div>
-  </section>
+  <section id="skills" class="card">
+    <h2>Skills</h2>
+    <div class="chips">
+      <span>Observant</span><span>Analytical thinking</span><span>Planning & organization</span>
+      <span>Team coordination</span><span>Tally ERP (Basics)</span>
+      <span>Excel (Basics)</span><span>PPT & Word (Basics)</span>
+    </div>
+  </section>
 
-  <section id="projects" class="card">
-    <h2>Projects & Internship</h2>
+  <section id="projects" class="card">
+    <h2>Projects & Internship</h2>
 
-    <h3>Project</h3>
-    <p><strong>“The Role of Advertisement Media on Consumer Buying Behaviour”</strong> — Data analysis using Chi-square & ANOVA.</p>
+    <h3>Project</h3>
+    <p><strong>“The Role of Advertisement Media on Consumer Buying Behaviour”</strong> — Data analysis using Chi-square & ANOVA.</p>
 
-    <h3>Internship</h3>
-    <p><strong>Audit Intern</strong> — NVP & Co., CA Firm (2 months). Worked on bank transaction entries, Excel, GST basics, Tally exposure.</p>
+    <h3>Internship</h3>
+    <p><strong>Audit Intern</strong> — NVP & Co., CA Firm (2 months). Worked on bank transaction entries, Excel, GST basics, Tally exposure.</p>
 
-    <h3>Academic Work</h3>
-    <p>Case studies on Gillette & Barbie (brand positioning). ESG performance project using ROA/ROE and R Studio.</p>
-  </section>
+    <h3>Academic Work</h3>
+    <p>Case studies on Gillette & Barbie (brand positioning). ESG performance project using ROA/ROE and R Studio.</p>
+  </section>
 
-  <section id="contrib" class="card">
-    <h2>What I Can Contribute</h2>
-    <ul>
-      <li>Basic Market Research</li>
-      <li>Simple Data Analysis (Excel)</li>
-      <li>Competitor Comparison</li>
-      <li>Customer Feedback Study</li>
-      <li>Presentation (PPT)</li>
-      <li>Team Support</li>
-    </ul>
-  </section>
+  <section id="contrib" class="card">
+    <h2>What I Can Contribute</h2>
+    <ul>
+      <li>Basic Market Research</li>
+      <li>Simple Data Analysis (Excel)</li>
+      <li>Competitor Comparison</li>
+      <li>Customer Feedback Study</li>
+      <li>Presentation (PPT)</li>
+      <li>Team Support</li>
+    </ul>
+  </section>
 
-  <section id="values" class="card">
-    <h2>My Core Values</h2>
-    <ul>
-      <li>Hard Work</li>
-      <li>Honesty</li>
-      <li>Learning Mindset</li>
-      <li>Respect</li>
-      <li>Discipline</li>
-      <li>Team Support</li>
-      <li>Patience</li>
-      <li>Curiosity</li>
-      <li>Positive Attitude</li>
-    </ul>
-  </section>
+  <section id="values" class="card">
+    <h2>My Core Values</h2>
+    <ul>
+      <li>Hard Work</li>
+      <li>Honesty</li>
+      <li>Learning Mindset</li>
+      <li>Respect</li>
+      <li>Discipline</li>
+      <li>Team Support</li>
+      <li>Patience</li>
+      <li>Curiosity</li>
+      <li>Positive Attitude</li>
+    </ul>
+  </section>
 
 </div>
 
 <footer>
-  © Murugan Arunachalam K
+  &copy; Murugan Arunachalam K. Designed for Impact.
 </footer>
 
 <script>
-// mild JS cleanup
+// --- Dynamic Fade-in Transition (Intersection Observer) ---
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Add the class to start the CSS transition (fade-in)
+      entry.target.classList.add('fade-in');
+      // Stop observing once it has faded in
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  // Root margin determines when the observer starts firing.
+  // -50px means it will fire when the element is 50px from the bottom of the viewport.
+  rootMargin: '0px 0px -50px 0px',
+  threshold: 0.1 // Fire when 10% of the item is visible
+});
+
+// Start observing each card
+cards.forEach(card => {
+  observer.observe(card);
+});
+
+// Mild JS cleanup (unchanged from original)
 document.addEventListener("click", e=>{
-  if(e.target.tagName==="A"){ e.target.blur(); }
+  if(e.target.tagName==="A"){ e.target.blur(); }
 });
 </script>
 
